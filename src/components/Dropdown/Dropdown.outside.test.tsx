@@ -182,7 +182,9 @@ describe("Dropdown outside press (D15)", () => {
     render(<Controlled />);
     trigger().focus();
     await user.keyboard("{Enter}");
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus();
+    });
     act(() => {
       screen.getByTestId("app-close").click();
     });
@@ -270,7 +272,9 @@ describe("Dropdown outside press (D15)", () => {
     render(<Vetoing />);
     trigger().focus();
     await user.keyboard("{Enter}");
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus();
+    });
     fireEvent.pointerDown(screen.getByRole("button", { name: "Elsewhere" }), {
       button: 0,
       pointerType: "mouse",

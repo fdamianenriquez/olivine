@@ -215,7 +215,7 @@ describe("Listbox", () => {
         </Field>,
       );
       const list = screen.getByRole("listbox", { name: "Wood" });
-      expect(list).toHaveAccessibleDescription(expect.stringContaining("Pick one"));
+      expect(list).toHaveAccessibleDescription(/Pick one/);
       expect(list).toHaveAttribute("aria-invalid", "true");
       expect(list).toHaveAttribute("aria-required", "true");
     });

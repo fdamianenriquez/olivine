@@ -102,7 +102,9 @@ const item = (name: string) => screen.getByRole("menuitem", { name });
 async function openWithKeyboard(user: ReturnType<typeof userEvent.setup>) {
   trigger().focus();
   await user.keyboard("{Enter}");
-  await waitFor(() => expect(item("Árbol")).toHaveFocus());
+  await waitFor(() => {
+    expect(item("Árbol")).toHaveFocus();
+  });
 }
 
 describe("useMenu", () => {
@@ -195,7 +197,9 @@ describe("useMenu", () => {
     render(<Bare />);
     fireEvent.click(trigger(), { detail: 1 });
     const menu = await screen.findByRole("menu");
-    await waitFor(() => expect(menu).toHaveFocus());
+    await waitFor(() => {
+      expect(menu).toHaveFocus();
+    });
   });
 
   it("does not leak a keyboard open into a later pointer open", async () => {
@@ -212,7 +216,9 @@ describe("useMenu", () => {
     await user.keyboard("{Enter}");
     expect(screen.queryByRole("menu")).toBeNull();
     fireEvent.click(trigger(), { detail: 1 });
-    await waitFor(() => expect(screen.getByRole("menu")).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menu")).toHaveFocus();
+    });
   });
 
   it.each<[string, MenuCloseReason]>([
@@ -257,7 +263,9 @@ describe("useMenu", () => {
     await user.keyboard("{Escape}");
     expect(trigger()).toHaveFocus();
     await user.keyboard("{Enter}");
-    await waitFor(() => expect(item("Árbol")).toHaveFocus());
+    await waitFor(() => {
+      expect(item("Árbol")).toHaveFocus();
+    });
     await user.keyboard("{Enter}");
     expect(restoreFocus).toHaveBeenLastCalledWith("select");
     // Nothing chosen to focus: the closing menu hands focus back to its opener.
