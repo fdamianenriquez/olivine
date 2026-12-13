@@ -72,7 +72,9 @@ describe("Dropdown", () => {
       "aria-disabled",
       "true",
     );
-    await waitFor(() => expect(menu).toHaveAttribute("data-state", "open"));
+    await waitFor(() => {
+      expect(menu).toHaveAttribute("data-state", "open");
+    });
   });
 
   it("draws the shortcut with Kbd, hidden from the name and exposed as aria-keyshortcuts", async () => {
@@ -103,7 +105,9 @@ describe("Dropdown", () => {
     render(<Dropdown label="Actions" items={items()} />);
     await user.click(trigger());
     const menu = await screen.findByRole("menu");
-    await waitFor(() => expect(menu).toHaveFocus());
+    await waitFor(() => {
+      expect(menu).toHaveFocus();
+    });
   });
 
   it.each(["{Enter}", " ", "{ArrowDown}"])(
@@ -112,7 +116,9 @@ describe("Dropdown", () => {
       const user = userEvent.setup();
       render(<Dropdown label="Actions" items={items()} />);
       await openByKeyboard(user, key);
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus());
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus();
+      });
     },
   );
 
@@ -120,7 +126,9 @@ describe("Dropdown", () => {
     const user = userEvent.setup();
     render(<Dropdown label="Actions" items={items()} />);
     await openByKeyboard(user, "{ArrowUp}");
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Delete" })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: "Delete" })).toHaveFocus();
+    });
   });
 
   it("moves with arrows, wrapping and skipping disabled items", async () => {
@@ -128,7 +136,9 @@ describe("Dropdown", () => {
     render(<Dropdown label="Actions" items={items()} />);
     await openByKeyboard(user);
     const rename = screen.getByRole("menuitem", { name: /Rename/ });
-    await waitFor(() => expect(rename).toHaveFocus());
+    await waitFor(() => {
+      expect(rename).toHaveFocus();
+    });
     await user.keyboard("{ArrowDown}");
     expect(screen.getByRole("menuitem", { name: "Duplicate" })).toHaveFocus();
     await user.keyboard("{ArrowDown}");
@@ -143,7 +153,9 @@ describe("Dropdown", () => {
     const user = userEvent.setup();
     render(<Dropdown label="Actions" items={items()} />);
     await openByKeyboard(user);
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus();
+    });
     await user.keyboard("{ArrowDown}");
     expect(
       menuitems()
@@ -156,7 +168,9 @@ describe("Dropdown", () => {
     const user = userEvent.setup();
     render(<Dropdown label="Actions" items={items()} />);
     await openByKeyboard(user);
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus();
+    });
     await user.keyboard("{End}");
     expect(screen.getByRole("menuitem", { name: "Delete" })).toHaveFocus();
     await user.keyboard("{Home}");
@@ -177,7 +191,9 @@ describe("Dropdown", () => {
     const user = userEvent.setup();
     render(<Dropdown label="Actions" items={items()} />);
     await openByKeyboard(user);
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus();
+    });
     await user.keyboard("d");
     expect(screen.getByRole("menuitem", { name: "Duplicate" })).toHaveFocus();
     await user.keyboard("d");
@@ -190,7 +206,9 @@ describe("Dropdown", () => {
     const user = userEvent.setup();
     render(<Dropdown label="Actions" items={items()} />);
     await openByKeyboard(user);
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus();
+    });
     await user.keyboard("del");
     expect(screen.getByRole("menuitem", { name: "Delete" })).toHaveFocus();
   });
@@ -200,7 +218,9 @@ describe("Dropdown", () => {
     const onSelect = vi.fn();
     render(<Dropdown label="Actions" items={items(onSelect)} />);
     await openByKeyboard(user);
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus();
+    });
     await user.keyboard("{Enter}");
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("menu")).toBeNull();
@@ -247,7 +267,9 @@ describe("Dropdown", () => {
     const user = userEvent.setup();
     render(<Dropdown label="Actions" items={items()} />);
     await openByKeyboard(user);
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus());
+    await waitFor(() => {
+      expect(screen.getByRole("menuitem", { name: /Rename/ })).toHaveFocus();
+    });
     await user.keyboard("{Tab}");
     expect(screen.queryByRole("menu")).toBeNull();
   });

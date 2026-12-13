@@ -22,9 +22,9 @@ describe("Accordion", () => {
     expect(root).toHaveClass("ol-accordion", "extra");
     expect(root).toHaveAttribute("data-x", "1");
     expect(screen.getAllByRole("button")).toHaveLength(3);
-    screen
-      .getAllByRole("button")
-      .forEach((b) => expect(b).toHaveAttribute("aria-expanded", "false"));
+    screen.getAllByRole("button").forEach((b) => {
+      expect(b).toHaveAttribute("aria-expanded", "false");
+    });
     expect(screen.queryByRole("region")).toBeNull();
   });
 

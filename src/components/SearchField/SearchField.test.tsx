@@ -951,7 +951,7 @@ describe("SearchField — full-screen bar naming and view details", () => {
     );
     await user.click(screen.getByRole("button", { name: "Prints" }));
     const input = within(screen.getByRole("dialog")).getByRole("searchbox");
-    expect(input).toHaveAccessibleDescription(expect.stringContaining("Too short"));
+    expect(input).toHaveAccessibleDescription(/Too short/);
     expect(input).toHaveAttribute("aria-invalid", "true");
   });
 

@@ -153,7 +153,9 @@ describe("ContextMenu", () => {
       expect(labels()).toEqual(["Open", "Rename", "Archive", "Delete"]);
       expect(screen.getByRole("separator")).toBeInTheDocument();
       // The menu's corner sits on the point.
-      await waitFor(() => expect(menu).toHaveAttribute("data-positioned"));
+      await waitFor(() => {
+        expect(menu).toHaveAttribute("data-positioned");
+      });
       expect(point(menu)).toEqual({ x: "120px", y: "80px" });
       expect(menu).toHaveAttribute("data-side", "right");
     });
@@ -181,7 +183,9 @@ describe("ContextMenu", () => {
       render(<Row />);
       rightClick(screen.getByTestId("row"));
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveFocus());
+      await waitFor(() => {
+        expect(menu).toHaveFocus();
+      });
       expect(document.querySelector("[data-highlighted]")).toBeNull();
     });
 
@@ -190,7 +194,9 @@ describe("ContextMenu", () => {
       render(<Row onOpenChange={onOpenChange} />);
       rightClick(screen.getByTestId("row"), 120, 80);
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveAttribute("data-positioned"));
+      await waitFor(() => {
+        expect(menu).toHaveAttribute("data-positioned");
+      });
       rightClick(screen.getByTestId("row"), 30, 10);
       await waitFor(() => {
         expect(point(menu)).toEqual({ x: "30px", y: "10px" });
@@ -258,8 +264,12 @@ describe("ContextMenu", () => {
       expect(row).toHaveFocus();
       await user.keyboard(keys);
       const menu = await screen.findByRole("menu", { name: "File actions" });
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus());
-      await waitFor(() => expect(menu).toHaveAttribute("data-positioned"));
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
+      });
+      await waitFor(() => {
+        expect(menu).toHaveAttribute("data-positioned");
+      });
       // Below the element, lined up with its start edge.
       expect(menu).toHaveAttribute("data-side", "bottom");
       expect(menu).toHaveAttribute("data-align", "start");
@@ -276,7 +286,9 @@ describe("ContextMenu", () => {
       document.removeEventListener("keydown", onKey);
       expect(onKey).toHaveReturnedWith(true);
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveAttribute("data-positioned"));
+      await waitFor(() => {
+        expect(menu).toHaveAttribute("data-positioned");
+      });
       const before = point(menu);
       // Windows fires it after the key goes up, aimed at the row that had focus.
       const late = rightClick(screen.getByTestId("row"), 7, 9);
@@ -293,7 +305,9 @@ describe("ContextMenu", () => {
       const event = rightClick(row, 0, 0, { button: 0 });
       expect(event.defaultPrevented).toBe(true);
       await screen.findByRole("menu");
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus());
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
+      });
     });
 
     it("treats a point outside the target's box as keyboard origin", async () => {
@@ -303,7 +317,9 @@ describe("ContextMenu", () => {
         ({ x: 0, y: 0, left: 0, top: 0, right: 20, bottom: 20, width: 20, height: 20 }) as DOMRect;
       rightClick(row, 300, 300);
       await screen.findByRole("menu");
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus());
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
+      });
     });
 
     it("anchors to the area itself when it is the focused element", async () => {
@@ -313,7 +329,9 @@ describe("ContextMenu", () => {
       expect(area()).toHaveFocus();
       await user.keyboard(SHIFT_F10);
       await screen.findByRole("menu");
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus());
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
+      });
     });
 
     it("does not react to F10 without Shift or to Shift+F10 with another modifier", async () => {
@@ -341,10 +359,14 @@ describe("ContextMenu", () => {
       render(<Row />);
       rightClick(screen.getByTestId("row"));
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveFocus());
+      await waitFor(() => {
+        expect(menu).toHaveFocus();
+      });
       screen.getByTestId("row").focus();
       await user.keyboard(SHIFT_F10);
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus());
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
+      });
       expect(menus()).toHaveLength(1);
     });
   });
@@ -356,7 +378,9 @@ describe("ContextMenu", () => {
       await user.tab();
       await user.keyboard(SHIFT_F10);
       await screen.findByRole("menu");
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus());
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
+      });
       await user.keyboard("{ArrowDown}");
       expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus();
       await user.keyboard("{End}");
@@ -372,7 +396,9 @@ describe("ContextMenu", () => {
       render(<Row />);
       rightClick(screen.getByTestId("row"));
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveFocus());
+      await waitFor(() => {
+        expect(menu).toHaveFocus();
+      });
       await user.keyboard("{ArrowDown}");
       expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
     });
@@ -382,7 +408,9 @@ describe("ContextMenu", () => {
       render(<Row />);
       rightClick(screen.getByTestId("row"));
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveFocus());
+      await waitFor(() => {
+        expect(menu).toHaveFocus();
+      });
       await user.keyboard("r");
       expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus();
     });
@@ -850,7 +878,9 @@ describe("ContextMenu", () => {
       const menu = await screen.findByRole("menu");
       // The menu stays reachable above the modal's inert page.
       expect(menu.closest(".ol-portal")).not.toBeNull();
-      await waitFor(() => expect(menu).toHaveFocus());
+      await waitFor(() => {
+        expect(menu).toHaveFocus();
+      });
       await user.keyboard("{Escape}");
       await waitFor(() => {
         expect(menus()).toHaveLength(0);
@@ -1087,7 +1117,9 @@ describe("ContextMenu", () => {
       const menu = await screen.findByRole("menu");
       expect(menu).toHaveClass("ol-floating", "ol-dropdown__menu", "ol-motion-noren");
       expect(menu.closest(".ol-portal")).toHaveClass("ol-reduce-motion");
-      await waitFor(() => expect(menu).toHaveAttribute("data-state", "open"));
+      await waitFor(() => {
+        expect(menu).toHaveAttribute("data-state", "open");
+      });
     });
 
     it("keeps the menu mounted through its exit and unmounts it afterwards", async () => {
@@ -1140,7 +1172,9 @@ describe("ContextMenu", () => {
       pointerDown(row, { button: 2 });
       rightClick(row, 300, 300);
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveFocus());
+      await waitFor(() => {
+        expect(menu).toHaveFocus();
+      });
       expect(document.querySelector("[data-highlighted]")).toBeNull();
       expect(menu).toHaveAttribute("data-side", "right");
     });
@@ -1159,7 +1193,9 @@ describe("ContextMenu", () => {
       // A key press resets it: a stale press does not hide a keyboard event.
       fireEvent.keyDown(row, { key: "a" });
       rightClick(row, 300, 300);
-      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus());
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: /Open/ })).toHaveFocus();
+      });
     });
 
     it("forgets a handled key whose release never arrives when the window loses focus", async () => {
@@ -1285,7 +1321,9 @@ describe("ContextMenu", () => {
       await user.tab();
       await user.keyboard(SHIFT_F10);
       const menu = await screen.findByRole("menu");
-      await waitFor(() => expect(menu).toHaveAttribute("data-positioned"));
+      await waitFor(() => {
+        expect(menu).toHaveAttribute("data-positioned");
+      });
       const y = Number.parseFloat(point(menu).y);
       expect(y).toBeGreaterThanOrEqual(0);
       // Hangs from the top part of what is visible, not from the element's own bottom (2000).
@@ -1322,9 +1360,9 @@ describe("ContextMenu", () => {
       const onOpenChange = vi.fn();
       render(<Row items={withSub(onSelect)} onOpenChange={onOpenChange} />);
       await openSub(user);
-      await waitFor(() =>
-        expect(screen.getByRole("menuitem", { name: "Documents" })).toHaveFocus(),
-      );
+      await waitFor(() => {
+        expect(screen.getByRole("menuitem", { name: "Documents" })).toHaveFocus();
+      });
       await user.keyboard("{Enter}");
       expect(onSelect).toHaveBeenCalledTimes(1);
       expect(onOpenChange).toHaveBeenLastCalledWith(false, "select");

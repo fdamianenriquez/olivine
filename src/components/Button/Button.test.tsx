@@ -49,7 +49,9 @@ describe("Button", () => {
     expect(el).toHaveAccessibleName("Send");
     const brackets = el.querySelectorAll(".ol-btn__br");
     expect(brackets).toHaveLength(2);
-    brackets.forEach((b) => expect(b).toHaveAttribute("aria-hidden", "true"));
+    brackets.forEach((b) => {
+      expect(b).toHaveAttribute("aria-hidden", "true");
+    });
   });
 
   it("renders an arrow, default or custom, hidden from assistive tech", () => {
