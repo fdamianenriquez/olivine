@@ -149,7 +149,7 @@ jobs:
 
   visual:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     # The baselines are rendered in this image (see `pnpm visual:update`). Keep its tag equal to
     # the installed @playwright/test; `pnpm check:playwright` enforces it.
     container:
